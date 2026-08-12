@@ -6,8 +6,14 @@ import time
 import pandas as pd
 import streamlit as st
 
-CURRENT_VERSION = "v1.6.0"
+CURRENT_VERSION = "v1.6.1"
 CHANGELOG = {
+    "v1.6.1": [
+        (
+            "🔥 Restored dedicated Warm-ups & Mobility routines to the global"
+            " exercise configuration and reference guide."
+        ),
+    ],
     "v1.6.0": [
         (
             "🏋️ Updated global exercise library with specialized Home (No"
@@ -113,6 +119,15 @@ CHANGELOG = {
 
 # --- GLOBAL ROUTINE & EXERCISE CONFIGURATION ---
 ROUTINE_EXERCISES_MAP = {
+    "Warm-ups & Mobility": [
+        "Dynamic Arm Circles",
+        "Leg Swings",
+        "Cat-Cow Stretch",
+        "World's Greatest Stretch",
+        "Band Pull-Aparts",
+        "Inchworms",
+        "Bodyweight Squats",
+    ],
     "Upper A (Push Focus)": [
         "Barbell Bench Press",
         "Chest Press Machine",
@@ -1403,8 +1418,8 @@ elif selected_page == "🎯 Goals & Workout Plan":
     st.subheader("🏋️ Routine Split Pre-sets")
     st.write(
         "Use the Logger Form tab to instantly select pre-saved routines like"
-        " **Home Workouts (No Equipment)** or **Core & Abs (Gym & Equipment)**"
-        " to auto-fill exercise selections."
+        " **Warm-ups & Mobility** or **Home Workouts (No Equipment)** to"
+        " auto-fill exercise selections."
     )
 
 elif selected_page == "⚖️ Body Weight Tracker":
@@ -1559,6 +1574,17 @@ elif selected_page == "📈 Progress & Analytics":
 
 elif selected_page == "📖 Glossary & Feedback":
     st.subheader("📖 Exercise Reference & Feedback")
+
+    with st.expander("🔥 Warm-ups & Mobility Guide", expanded=False):
+        st.markdown("""
+- **Dynamic Arm Circles:** Rotate arms forward and backward in controlled circles to warm up rotator cuffs and shoulder joints.
+- **Leg Swings:** Swing legs forward/backward and side-to-side to loosen up hip flexors and hamstrings.
+- **Cat-Cow Stretch:** Alternate between arching and rounding your back on hands and knees to mobilize the spine.
+- **World's Greatest Stretch:** A deep multi-planar lunge and twist movement targeting hips, thoracic spine, and groin.
+- **Band Pull-Aparts:** Pull a resistance band apart across your chest to activate rear delts and upper back.
+- **Inchworms:** Walk hands out from a standing position into a high plank and back to stretch hamstrings and shoulders.
+- **Bodyweight Squats:** Perform smooth, controlled bodyweight squats to lubricate knee and hip joints before lifting.
+        """)
 
     with st.expander("🏠 Home Exercises Reference Guide (No Equipment)", expanded=False):
         st.markdown("""
